@@ -52,6 +52,7 @@ def test_navigation_from_catalog_to_product_detail(driver):
     description = product_page.get_product_description()
     assert description.strip() != ""
 
+# Caso de prueba AM-05
 def test_add_product_to_cart(driver):
     menu_page = MenuPage(driver)
     login_page = LoginPage(driver)
