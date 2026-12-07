@@ -89,10 +89,10 @@ y Android Emulator. Instalar en caso de que alguno no lo esté.
 - En otra ventana de PowerShell, ejecutar `adb devices` y comprobar que el dispositivo aparece con estado `device`.
 - Abrir PyCharm
 - Acceder a Menú → File → Open y seleccionar la carpeta mi-proyecto-qa-main. Verificar que dentro de esta carpeta no haya otra carpeta con el mismo nombre. Si la hay, abrir la carpeta hija.
-- Abrir la Terminal de Pycharm (Alt + F12) y ejecutar `python -m venv .venv`.
+- Abrir la Terminal de Pycharm (Alt + F12) y ejecutar `python -m venv .venv`. Una vez ejecutado, cerrar la terminal.
 - Acceder a Menú → File → Settings → Python → Interpreter → Add Interpreter → Add Local Interpreter → Select Existing.
 - En Python Path, buscar y seleccionar el archivo \mi-proyecto-qa-main\.venv\Scripts\python.exe y hacer click en "Ok".
-- Ejecutar en la terminal de PyCharm `python -c "import sys; print(sys.executable)"`. El resultado debe terminar en `mi-proyecto-qa-main\.venv\Scripts\python.exe`, de no ser así repetir las dos instrucciones anteriores.
+- Ejecutar en la terminal de PyCharm `python -c "import sys; print(sys.executable)"`. El resultado debe terminar en `mi-proyecto-qa-main\.venv\Scripts\python.exe`, de no ser así, cerrar la terminal y repetir las dos instrucciones anteriores.
 - Ejecutar`.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
 
 #### 8. Ejecutar la suite automatizada
