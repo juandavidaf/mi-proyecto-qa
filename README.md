@@ -4,7 +4,7 @@
 ## Pruebas de aplicación móvil
 
 ### Framework de automatización
-El framework elegido para la automatización fue Appium con Python, debido
+El framework elegido para la automatización móvil fue Appium con Python, debido
 principalmente a su similitud con el ecosistema de automatización de 
 Selenium, el cual ya había manejado previamente en pruebas automatizadas
 de aplicaciones web. En este sentido, pude aplicar conceptos ya asimilados
@@ -93,7 +93,7 @@ y Android Emulator. Instalar en caso de que alguno no lo esté.
 - Acceder a Menú → File → Settings → Python → Interpreter → Add Interpreter → Add Local Interpreter → Select Existing.
 - En Python Path, buscar y seleccionar el archivo \mi-proyecto-qa-main\.venv\Scripts\python.exe y hacer click en "Ok".
 - Ejecutar en la terminal de PyCharm `python -c "import sys; print(sys.executable)"`. El resultado debe terminar en `mi-proyecto-qa-main\.venv\Scripts\python.exe`, de no ser así, cerrar la terminal y repetir las dos instrucciones anteriores.
-- Ejecutar`.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+- Ejecutar`.\.venv\Scripts\python.exe -m pip install -r mobile_tests/requirements.txt`.
 
 #### 8. Ejecutar la suite automatizada
 - Ejecutar en la terminal de Pycharm `python -m pytest mobile_tests/specs/ -v`.
@@ -103,3 +103,57 @@ y Android Emulator. Instalar en caso de que alguno no lo esté.
 - Una vez completada la instalación inicial, no es necesario repetir la configuración de Java, Android SDK, Appium, UiAutomator2 ni las dependencias de Python.
 - Para ejecutar nuevamente las pruebas, deben repetirse únicamente los pasos 7 y 8.
 
+
+## Pruebas de API
+
+### Framework de automatización
+
+Se seleccionó Requests + Python como herramientas para la automatización de
+pruebas API al ya estar familiarizado con ellas, puesto que las había implementado en un
+proyecto previo, por lo que conocía una estructura de trabajo adecuada separando la configuración,
+los datos de prueba, las funciones de solicitud HTTP y las funciones de prueba.
+Además, esta selección ofrece una solución ligera, ya que Requests permite gestionar de manera 
+directa las solicitudes HTTP, facilitando la interacción con los endpoints y el manejo de 
+las respuestas del servicio. Por su parte, Pytest proporciona una estructura organizada para
+implementar y ejecutar los casos de prueba, realizar aserciones y obtener resultados 
+claros sobre el comportamiento de la API. 
+
+### Ejecución de pruebas automatizadas
+
+En esta sección se describen los pasos para ejecutar las pruebas de 
+API desde un equipo con sistema operativo Windows 10/11.
+
+El entorno utilizado para este proyecto es:
+
+| Herramienta          | Versión                              |
+|----------------------|--------------------------------------| 
+| Windows              | 10/11 (64 bits)                      |
+| Python               | 3.13.2                               |
+| Requests             | 2.34.2                              |
+| pytest               | 9.2.0                                |
+| JSON Schema          | 4.26.0                               |
+
+#### 1. Descarga e instalación de programas
+- Python: Descargar archivo de https://www.python.org/downloads/.
+- PyCharm: Descargar archivo de https://www.jetbrains.com/pycharm/download/?section=windows.
+
+#### 2. Descargar el proyecto desde GitHub
+- Acceder al repositorio del proyecto: https://github.com/juandavidaf/mi-proyecto-qa.
+- Presionar "Code" → "Download ZIP".
+- Descomprimir el archivo.
+
+#### 3. Iniciar el entorno de ejecución
+- Abrir PyCharm
+- Acceder a Menú → File → Open y seleccionar la carpeta mi-proyecto-qa-main. Verificar que dentro de esta carpeta no haya otra carpeta con el mismo nombre. Si la hay, abrir la carpeta hija.
+- Abrir la Terminal de Pycharm (Alt + F12) y ejecutar `python -m venv .venv`. Una vez ejecutado, cerrar la terminal.
+- Acceder a Menú → File → Settings → Python → Interpreter → Add Interpreter → Add Local Interpreter → Select Existing.
+- En Python Path, buscar y seleccionar el archivo \mi-proyecto-qa-main\.venv\Scripts\python.exe y hacer click en "Ok".
+- Ejecutar en la terminal de PyCharm `python -c "import sys; print(sys.executable)"`. El resultado debe terminar en `mi-proyecto-qa-main\.venv\Scripts\python.exe`, de no ser así, cerrar la terminal y repetir las dos instrucciones anteriores.
+- Ejecutar`.\.venv\Scripts\python.exe -m pip install -r api_tests/requirements.txt`.
+
+#### 4. Ejecutar la suite automatizada
+- Ejecutar en la terminal de Pycharm `python -m pytest api_tests/specs/ -v`.
+- Esperar a que finalicen las pruebas y revisar el resumen de resultados.
+
+#### 5. Ejecuciones posteriores
+- Para ejecutar nuevamente las pruebas, deben repetirse únicamente los pasos 3 y 4.

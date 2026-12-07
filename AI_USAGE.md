@@ -24,3 +24,16 @@ Sin embargo, en la primera solución propuesta se usaba una estrategia -android 
 pero Appium no podía encontrar el elemento de esta forma. Por tanto,
 decidí revisar el localizador y cambiar la estrategia a accessibility id, permitiendo
 así que Appium encontrara el elemento.
+
+## Pruebas de API
+
+- Herramientas utilizadas: Se usó ChatGPT para construir desde cero el JSON Schema
+usado para la validación de contrato y para saber cómo generar un dato dinámico único
+usando el módulo uuid.
+- Ejemplos de prompts:
+  - "Puedes indicarme las reglas generales de cómo se debe estructurar el 
+  JSON Schema en Postman, es decir, qué información debe colocarse y cuál 
+  puede omitirse?"
+  - "Cómo genero entonces un comentario dinámico usando uuid, para que cambie en cada ejecución?"
+- Corrección de errores: No se presentaron errores evidenciables en las soluciones sugeridas
+por la IA para las pruebas de API.
