@@ -9,3 +9,12 @@
 | AM-04 | Navegación del catálogo al detalle de producto           | - La app está instalada en el emulador.<br>- El servidor Appium está iniciado.<br>- La app se encuentra en la pantalla inicial.<br>- No hay una sesión iniciada.                                   | 1. Tocar el ícono del menú lateral en la esquina superior izquierda.<br>2. Deslizar hacia la parte baja del menú.<br>3. Tocar el botón Log In.<br>4. Ingresar "bod@example.com" en el campo Username y "10203040" en el campo Password".<br>5. Tocar el botón Login.<br>6. Tocar la imagen del producto situado en la primera fila a la izquierda.                                   | Se muestra la pantalla de detalle de producto en la cual se añaden los colores disponibles, el botón de agregar al carrito y una descripción del producto. | Alta      | Sí             |
 | AM-05 | Cambio en el contador del carrito al agregar un producto | - La app está instalada en el emulador.<br>- El servidor Appium está iniciado.<br>- La app se encuentra en la pantalla inicial.<br>- No hay una sesión iniciada.<br>- El carrito debe estar vacío. | 1. Tocar el ícono del menú lateral en la esquina superior izquierda.<br>2. Deslizar hacia la parte baja del menú.<br>3. Tocar el botón Log In.<br>4. Ingresar "bod@example.com" en el campo Username y "10203040" en el campo Password".<br>5. Tocar el botón Login.<br>6. Tocar la imagen del producto situado en la primera fila a la izquierda.<br>7. Tocar el botón Add to cart. | Se muestra el número 1 junto al ícono del carrito en la parte superior derecha.                                                                            | Alta      | Sí             |
 
+### Asignación de prioridades
+Los casos marcados con prioridad alta cubren los flujos esenciales para
+el usuario, tales como iniciar sesión, consultar los detalles de un 
+producto y agregar un producto al carrito. Si estos flujos fallaran, 
+el usuario no podría acceder a funciones principales de autenticación 
+y compra de productos, afectando gravemente la imagen y rentabilidad 
+del negocio. Los casos de prioridad media verifican las validaciones de 
+campos obligatorios, cuyo fallo afectaría la experiencia de uso, pero 
+no necesariamente impediría acceder a las funcionalidades principales.

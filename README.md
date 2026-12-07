@@ -1,0 +1,105 @@
+# Prueba técnica de ingeniero de automatización QA Jr.
+
+
+## Pruebas de aplicación móvil
+
+### Framework de automatización
+El framework elegido para la automatización fue Appium con Python, debido
+principalmente a su similitud con el ecosistema de automatización de 
+Selenium, el cual ya había manejado previamente en pruebas automatizadas
+de aplicaciones web. En este sentido, pude aplicar conceptos ya asimilados
+como la búsqueda y uso de selectores desde la interfaz gráfica, las esperas 
+explícitas o la implementación del patrón de diseño Page Object Model (POM). 
+De este modo, la transición desde la automatización web hacia la automatización 
+de apps nativas Android se sintió más fluida y comprensible.
+
+### Ejecución de pruebas automatizadas
+A continuación, se indican los pasos a realizar para ejecutar las pruebas de 
+la aplicación móvil desde un equipo con sistema operativo Windows 10/11.
+
+El entorno utilizado para este proyecto es:
+
+| Herramienta          | Versión                              |
+|----------------------|--------------------------------------| 
+| Windows              | 10/11 (64 bits)                      |
+| fnm                  | 1.39.0                               |
+| Node.js              | 26.14.0                              |
+| npm                  | 11.21.3                              |
+| Appium Server        | 4.0.2                                |
+| UiAutomator2 Driver  | 10.4.3                               |
+| Python               | 3.13.2                               |
+| Java JDK             | 21.0.10                              |
+| Appium-Python-Client | 6.7.0                                |
+| pytest               | 9.2.0                                |
+| Selenium             | 4.54.0                               |
+| Android SDK Platform | API 28                               |
+| Android Emulator     | Android 9.0 (API 28)                 |
+| My Demo App          | 2.3.0                                |
+
+#### 1. Descarga e instalación de programas
+- Node.js: Desde https://nodejs.org/en/download, ejecutar en Windows 
+PowerShell los comandos mostrados.
+- Android Studio: Descargar el archivo .exe en https://developer.android.com/studio.
+- Python: Descargar archivo de https://www.python.org/downloads/.
+- PyCharm: Descargar archivo de https://www.jetbrains.com/pycharm/download/?section=windows.
+
+#### 2. Configurar Android SDK
+- Abrir Android Studio.
+- Acceder a Menú → Tools → SDK Manager.
+- En la pestaña **SDK Platforms**, instalar Android 9.0 (Pie).
+- En la pestaña **SDK Tools**, verificar que estén instalados Android SDK Build-Tools, Android SDK Platform-Tools, Android SDK Command-line Tools (latest)
+y Android Emulator. Instalar en caso de que alguno no lo esté.
+- En la parte superior, localizar **Android SDK Location** y guardar ruta.
+- Acceder a Menú → Tools → Device Manager → + → Create Virtual Device.
+- Elegir Medium Phone → Next → Seleccionar API 28 "Pie"; Android 9.0 y Google x86_64 System Image → Finish.
+- Esperar que se complete la descarga y presionar el botón "Start" del dispositivo.
+
+#### 3. Configuración de variables de entorno
+- Buscar "Editar las variables de entorno del sistema" y abrir ventana.
+- En "Variables de usuario", seleccionar "Nueva".
+- Crear las siguientes variables (se encuentran en formato Nombre: Valor): 
+   - JAVA_HOME: C:\Program Files\Android\Android Studio\jbr
+   - ANDROID_HOME: Copiar ruta guardada de Android SDK Location del paso 2.
+- Seleccionar la variable "Path" en "Variables de usuario" y presionar "Editar".
+- Agregar las siguientes entradas al presionar "Nuevo" y "Aceptar", por separado:
+   - %JAVA_HOME%\bin
+   - %ANDROID_HOME%\platform-tools
+   - %ANDROID_HOME%\emulator
+   - %ANDROID_HOME%\cmdline-tools\latest\bin
+- Presionar "Aceptar"
+
+#### 4. Instalar Appium y UiAutomator2
+- Abrir PowerShell.
+- Ejecutar `npm.cmd install -g appium@4.0.2`.
+- Ejecutar `appium.cmd driver install uiautomator2@10.4.3`.
+
+#### 5. Descargar e instalar la app bajo prueba
+- Acceder al repositorio https://github.com/saucelabs/my-demo-app-android.
+- Hacer click en Tags → Releases.
+- Descargar el archivo mda-2.3.0-27.apk.
+- Arrastrar el APK hacia la ventana del emulador y esperar que termine la instalación.
+
+#### 6. Descargar el proyecto desde GitHub
+- Acceder al repositorio del proyecto: https://github.com/juandavidaf/mi-proyecto-qa.
+- Presionar "Code" → "Download ZIP".
+- Descomprimir el archivo.
+
+#### 7. Iniciar el entorno de ejecución
+- Abrir una ventana nueva de PowerShell y ejecutar `fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression` seguido de `appium.cmd`.
+- En otra ventana de PowerShell, ejecutar `adb devices` y comprobar que el dispositivo aparece con estado `device`.
+- Abrir PyCharm
+- Acceder a Menú → File → Open y seleccionar la carpeta mi-proyecto-qa-main. Verificar que dentro de esta carpeta no haya otra carpeta con el mismo nombre. Si la hay, abrir la carpeta hija.
+- Abrir la Terminal de Pycharm (Alt + F12) y ejecutar `python -m venv .venv`.
+- Acceder a Menú → File → Settings → Python → Interpreter → Add Interpreter → Add Local Interpreter → Select Existing.
+- En Python Path, buscar y seleccionar el archivo \mi-proyecto-qa-main\.venv\Scripts\python.exe y hacer click en "Ok".
+- Ejecutar en la terminal de PyCharm `python -c "import sys; print(sys.executable)"`. El resultado debe terminar en `mi-proyecto-qa-main\.venv\Scripts\python.exe`, de no ser así repetir las dos instrucciones anteriores.
+- Ejecutar`.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+
+#### 8. Ejecutar la suite automatizada
+- Ejecutar en la terminal de Pycharm `python -m pytest mobile_tests/specs/ -v`.
+- Esperar a que finalicen las pruebas y revisar el resumen de resultados.
+
+#### 9. Ejecuciones posteriores
+- Una vez completada la instalación inicial, no es necesario repetir la configuración de Java, Android SDK, Appium, UiAutomator2 ni las dependencias de Python.
+- Para ejecutar nuevamente las pruebas, deben repetirse únicamente los pasos 7 y 8.
+
