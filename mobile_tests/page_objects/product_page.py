@@ -5,6 +5,12 @@ from selenium.webdriver.support import expected_conditions as EC
 class ProductPage:
 
     # Selectores
+
+    scrollable_container = (
+        AppiumBy.CLASS_NAME,
+        "android.widget.ScrollView"
+    )
+
     color_options = (
         AppiumBy.ID,
         "com.saucelabs.mydemoapp.android:id/colorIV"
@@ -30,6 +36,13 @@ class ProductPage:
 
     # Interacciones
     def scroll_down(self):
+
+        WebDriverWait(self.driver, 10).until(
+            EC.presence_of_element_located(
+                self.scrollable_container
+            )
+        )
+
         self.driver.execute_script(
             "mobile: scroll",
             {
