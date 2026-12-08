@@ -34,7 +34,7 @@ jobs:
       - name: Run API tests and generate HTML report
         run: |
           python -m pytest api_tests/specs/ -v \
-            --html=reports/api-report-html \
+            --html=reports/api-report.html \
             --self-contained-html
 
       - name: Upload HTML report
