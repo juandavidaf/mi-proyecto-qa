@@ -101,7 +101,7 @@ y Android Emulator. Instalar en caso de que alguno no lo esté.
 
 #### 9. Ejecuciones posteriores
 - Una vez completada la instalación inicial, no es necesario repetir la configuración de Java, Android SDK, Appium, UiAutomator2 ni las dependencias de Python.
-- Para ejecutar nuevamente las pruebas, deben repetirse únicamente los pasos 7 y 8.
+- Para ejecutar nuevamente las pruebas, deben repetirse únicamente las cuatro primeras instrucciones del paso 7 y el paso 8.
 
 
 ## Pruebas de API
@@ -156,4 +156,4 @@ El entorno utilizado para este proyecto es:
 - Esperar a que finalicen las pruebas y revisar el resumen de resultados.
 
 #### 5. Ejecuciones posteriores
-- Para ejecutar nuevamente las pruebas, deben repetirse únicamente los pasos 3 y 4.
+- Para ejecutar nuevamente las pruebas, deben repetirse únicamente las dos primeras instrucciones del paso 3 y el paso 4.
