@@ -28,5 +28,20 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r api_tests/requirements.txt
 
-      - name: Run API tests
-        run: python -m pytest api_tests/specs/ -v
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      - name: Run API tests and generate HTML report
+        run: |
+          python -m pytest api_tests/specs/ -v \
+            --html=reports/api-report-html \
+            --self-contained-html
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-test-report
+          path: reports/api-report.html
+          if-no-files-found: warn
+          retention-days: 14
