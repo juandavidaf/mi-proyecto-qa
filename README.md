@@ -96,8 +96,10 @@ y Android Emulator. Instalar en caso de que alguno no lo esté.
 - Ejecutar`.\.venv\Scripts\python.exe -m pip install -r mobile_tests/requirements.txt`.
 
 #### 8. Ejecutar la suite automatizada
-- Ejecutar en la terminal de Pycharm `python -m pytest mobile_tests/specs/ -v`.
-- Esperar a que finalicen las pruebas y revisar el resumen de resultados.
+- Ejecutar en la terminal de Pycharm `python -m pytest mobile_tests/specs/ -v --html=reports/mobile-report.html --self-contained-html`.
+- Esperar a que finalicen las pruebas y revisar el resumen de resultados en la terminal.
+- Abrir la carpeta reports/ en el proyecto y localizar el archivo mobile-report.html.
+- Abrir el archivo HTML en el navegador para consultar el reporte detallado de ejecución.
 
 #### 9. Ejecuciones posteriores
 - Una vez completada la instalación inicial, no es necesario repetir la configuración de Java, Android SDK, Appium, UiAutomator2 ni las dependencias de Python.
@@ -152,8 +154,26 @@ El entorno utilizado para este proyecto es:
 - Ejecutar`.\.venv\Scripts\python.exe -m pip install -r api_tests/requirements.txt`.
 
 #### 4. Ejecutar la suite automatizada
-- Ejecutar en la terminal de Pycharm `python -m pytest api_tests/specs/ -v`.
-- Esperar a que finalicen las pruebas y revisar el resumen de resultados.
+- Ejecutar en la terminal de Pycharm `python -m pytest api_tests/specs/ -v --html=reports/api-report.html --self-contained-html`.
+- Esperar a que finalicen las pruebas y revisar el resumen de resultados en la terminal.
+- Abrir la carpeta reports/ en el proyecto y localizar el archivo api-report.html.
+- Abrir el archivo HTML en el navegador para consultar el reporte detallado de ejecución.
 
 #### 5. Ejecuciones posteriores
 - Para ejecutar nuevamente las pruebas, deben repetirse únicamente las dos primeras instrucciones del paso 3 y el paso 4.
+
+
+### Integración continua
+Se implementó un workflow de GitHub Actions para ejecutar automáticamente las pruebas de 
+API cada vez que se realiza un push. El workflow realiza las siguientes actividades:
+
+- Configuración del entorno de ejecución con Python 3.13.
+- Instalación de dependencias desde api_tests/requirements.txt.
+- Ejecución de los casos automatizados mediante pytest.
+- Generación de un reporte HTML usando pytest-html y publicación como artefacto descargable.
+
+Lo anterior permite verificar continuamente el estado de las pruebas de API y detectar 
+posibles errores de regresión después de incorporar cambios al proyecto. Por su parte,
+los reportes permiten consultar información detallada de cada ejecución, incluyendo 
+pruebas aprobadas, fallidas y sus respectivos resultados.
+
