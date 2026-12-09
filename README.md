@@ -1,7 +1,7 @@
 # Prueba técnica de ingeniero de automatización QA Jr.
 
 
-## Pruebas de aplicación móvil
+## 1. Pruebas de aplicación móvil
 
 ### Framework de automatización
 El framework elegido para la automatización móvil fue Appium con Python, debido
@@ -17,7 +17,7 @@ de apps nativas Android se sintió más fluida y comprensible.
 A continuación, se indican los pasos a realizar para ejecutar las pruebas de 
 la aplicación móvil desde un equipo con sistema operativo Windows 10/11.
 
-El entorno utilizado para este proyecto es:
+El entorno utilizado para estas pruebas es:
 
 | Herramienta          | Versión                              |
 |----------------------|--------------------------------------| 
@@ -106,7 +106,7 @@ y Android Emulator. Instalar en caso de que alguno no lo esté.
 - Para ejecutar nuevamente las pruebas, deben repetirse únicamente las cuatro primeras instrucciones del paso 7 y el paso 8.
 
 
-## Pruebas de API
+## 2. Pruebas de API
 
 ### Framework de automatización
 
@@ -125,15 +125,15 @@ claros sobre el comportamiento de la API.
 En esta sección se describen los pasos para ejecutar las pruebas de 
 API desde un equipo con sistema operativo Windows 10/11.
 
-El entorno utilizado para este proyecto es:
+El entorno utilizado para estas pruebas es:
 
-| Herramienta          | Versión                              |
-|----------------------|--------------------------------------| 
-| Windows              | 10/11 (64 bits)                      |
-| Python               | 3.13.2                               |
-| Requests             | 2.34.2                              |
-| pytest               | 9.2.0                                |
-| JSON Schema          | 4.26.0                               |
+| Herramienta | Versión         |
+|-------------|-----------------| 
+| Windows     | 10/11 (64 bits) |
+| Python      | 3.13.2          |
+| Requests    | 2.34.2          |
+| pytest      | 9.2.0           |
+| JSON Schema | 4.26.0          |
 
 #### 1. Descarga e instalación de programas
 - Python: Descargar archivo de https://www.python.org/downloads/.
@@ -177,3 +177,74 @@ posibles errores de regresión después de incorporar cambios al proyecto. Por s
 los reportes permiten consultar información detallada de cada ejecución, incluyendo 
 pruebas aprobadas, fallidas y sus respectivos resultados.
 
+
+## 3. Prueba de eventos con Apache Kafka
+
+### Descripción
+Se implementó adicionalmente una prueba de integración para validar la publicación y 
+recepción de eventos de telemetría mediante Apache Kafka. Se utiliza un productor para 
+enviar mensajes JSON a un tópico y un consumidor para recuperar los eventos, verificando 
+su integridad y estructura.
+
+### Ejecución de prueba automatizada
+Para ejecutar la prueba de eventos en un equipo con sistema operativo Windows 10/11
+se deben seguir los pasos listados a continuación.
+
+El entorno utilizado para esta prueba es:
+
+| Herramienta   | Versión         |
+|---------------|-----------------| 
+| Windows       | 10/11 (64 bits) |
+| Python        | 3.13.2          |
+| pytest        | 9.2.0           |
+| kafka-python  | 3.0.13          |
+| Apache Kafka  | 4.1.1           |
+| Docker Engine | 5.8.1           |
+| WSL2          | 2               |
+
+#### 1. Descarga e instalación de programas
+- Python: Descargar archivo de https://www.python.org/downloads/.
+- PyCharm: Descargar archivo de https://www.jetbrains.com/pycharm/download/?section=windows.
+
+#### 2. Instalar WSL2 y Ubuntu
+- Abrir PowerShell como administrador.
+- Ejecutar `wsl --install -d Ubuntu`.
+- Completar la configuración creando un usuario y contraseña.
+
+#### 3. Instalar y configurar Docker Desktop
+- Descargar Docker Desktop desde https://docs.docker.com/desktop/setup/install/windows-install/.
+- Abrir la aplicación y dirigirse a Settings → WSL Integration.
+- Activar la opción "Enable integration with my default WSL distro" y en "Enable integration with additional distros" seleccionar "Ubuntu".
+
+#### 4. Descargar el proyecto desde GitHub
+- Acceder al repositorio del proyecto: https://github.com/juandavidaf/mi-proyecto-qa.
+- Presionar "Code" → "Download ZIP".
+- Descomprimir el archivo.
+
+#### 5. Iniciar el servicio de Kafka
+- En PowerShell, dirigirse a la carpeta del proyecto.
+- Ejecutar `docker compose up -d`.
+- Ejecutar `docker ps` y comprobar que `Status` sea `Up`.
+
+#### 6. Iniciar el entorno de ejecución
+- Abrir PyCharm
+- Acceder a Menú → File → Open y seleccionar la carpeta mi-proyecto-qa-main. Verificar que dentro de esta carpeta no haya otra carpeta con el mismo nombre. Si la hay, abrir la carpeta hija.
+- Abrir la Terminal de Pycharm (Alt + F12) y ejecutar `python -m venv .venv`. Una vez ejecutado, cerrar la terminal.
+- Acceder a Menú → File → Settings → Python → Interpreter → Add Interpreter → Add Local Interpreter → Select Existing.
+- En Python Path, buscar y seleccionar el archivo \mi-proyecto-qa-main\.venv\Scripts\python.exe y hacer click en "Ok".
+- Ejecutar en la terminal de PyCharm `python -c "import sys; print(sys.executable)"`. El resultado debe terminar en `mi-proyecto-qa-main\.venv\Scripts\python.exe`, de no ser así, cerrar la terminal y repetir las dos instrucciones anteriores.
+- Ejecutar`.\.venv\Scripts\python.exe -m pip install -r event_tests/requirements.txt`.
+
+#### 7. Crear tópico
+- En PowerShell, dirigirse a la carpeta del proyecto.
+- Ejecutar `docker exec kafka /opt/kafka/bin/kafka-topics.sh --create --topic gps-raw-events --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1`.
+
+#### 8. Ejecutar prueba automatizada
+- Ejecutar en la terminal de Pycharm `python -m pytest event_tests/specs/ -v --html=reports/events-report.html --self-contained-html`.
+- Esperar a que finalicen la prueba y revisar el resumen de resultados en la terminal.
+- Ejecutar en PowerShell `docker compose down`.
+- Abrir la carpeta reports/ en el proyecto y localizar el archivo events-report.html.
+- Abrir el archivo HTML en el navegador para consultar el reporte detallado de ejecución.
+
+#### 9. Ejecuciones posteriores
+- Para ejecutar nuevamente la prueba, deben repetirse únicamente los pasos 5, 6 y 8.
