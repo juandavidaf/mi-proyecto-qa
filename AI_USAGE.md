@@ -37,3 +37,17 @@ usando el módulo uuid.
   - "Cómo genero entonces un comentario dinámico usando uuid, para que cambie en cada ejecución?"
 - Corrección de errores: No se presentaron errores evidenciables en las soluciones sugeridas
 por la IA para las pruebas de API.
+
+## Pruebas de eventos
+
+- Herramientas utilizadas: Se usó ChatGPT para construir los scripts consumer.py, producer.py y
+test_gps_events.py desde cero y para entender la lógica detrás de Apache Kafka, al ser una 
+herramienta que no había usado previamente.
+- Ejemplos de prompts:
+  - "Quiero implementar ese consumidor de Kafka en Python utilizando kafka-python. Ayúdame a 
+  construir el código paso a paso, explicando qué hace cada configuración y cada instrucción"
+  - "Puedes explicarme desde el inicio qué es Kafka, qué función cumple un broker, qué son los 
+  tópicos, cómo se relacionan el productor y el consumidor y qué sucede con los mensajes cuando 
+  se publican y posteriormente se consumen?"
+- Corrección de errores: No se presentaron errores evidenciables en las soluciones sugeridas
+por la IA para las pruebas de eventos.
